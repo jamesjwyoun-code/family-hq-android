@@ -2,12 +2,16 @@ name: Build MyFamilyHQ APK
 on:
   push:
     branches: [main]
+    paths-ignore: ['docs/**', 'play/**', '*.md']
   workflow_dispatch:
 permissions:
   contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      UPLOAD_KEYSTORE: ${{ secrets.UPLOAD_KEYSTORE }}
+      UPLOAD_KEY_PASSWORD: ${{ secrets.UPLOAD_KEY_PASSWORD }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -16,20 +20,40 @@ jobs:
           java-version: '17'
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.7'
-      - name: Build APK
+          gradle-version: '8.13'
+      - name: Build APK (for sideloading)
         run: gradle assembleDebug --no-daemon
       - name: Rename
         run: cp app/build/outputs/apk/debug/app-debug.apk MyFamilyHQ.apk
+      - name: Unlock the Play upload key
+        if: env.UPLOAD_KEYSTORE != '' && env.UPLOAD_KEY_PASSWORD != ''
+        run: |
+          echo "$UPLOAD_KEYSTORE" | base64 -d | openssl enc -d -aes-256-cbc -pbkdf2 -pass env:UPLOAD_KEY_PASSWORD -out "$RUNNER_TEMP/upload.p12"
+          echo "UPLOAD_KEYSTORE_FILE=$RUNNER_TEMP/upload.p12" >> "$GITHUB_ENV"
+      - name: Build signed app bundle (for Google Play)
+        if: env.UPLOAD_KEYSTORE_FILE != ''
+        run: |
+          gradle bundleRelease --no-daemon
+          cp app/build/outputs/bundle/release/app-release.aab MyFamilyHQ.aab
+          rm -f "$UPLOAD_KEYSTORE_FILE"
       - uses: actions/upload-artifact@v4
         with:
           name: MyFamilyHQ-apk
-          path: MyFamilyHQ.apk
-      - name: Publish release (download link for the phone)
+          path: |
+            MyFamilyHQ.apk
+            MyFamilyHQ.aab
+          if-no-files-found: warn
+      - name: Publish release (download links)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "v${{ github.run_number }}" MyFamilyHQ.apk \
+          FILES="MyFamilyHQ.apk"
+          NOTES="Install MyFamilyHQ.apk on Android 8+. Opens the live MY (MartinYoun) Family HQ planner in Chrome."
+          if [ -f MyFamilyHQ.aab ]; then
+            FILES="$FILES MyFamilyHQ.aab"
+            NOTES="$NOTES MyFamilyHQ.aab is the signed bundle to upload to Google Play (version code ${{ github.run_number }})."
+          fi
+          gh release create "v${{ github.run_number }}" $FILES \
             --title "MyFamilyHQ v${{ github.run_number }}" \
-            --notes "Install MyFamilyHQ.apk on Android 8+. Opens the live MY (MartinYoun) Family HQ planner in Chrome." \
+            --notes "$NOTES" \
             --latest

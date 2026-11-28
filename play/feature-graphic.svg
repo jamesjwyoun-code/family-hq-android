@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="500" viewBox="0 0 1024 500">
+  <rect width="1024" height="500" fill="#1C1B19"/>
+  <g transform="translate(50,80) scale(4.2) translate(-18,-18)">
+    <path fill="none" stroke="#F5EFE4" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" d="M30,52 L54,32 L78,52 M36,47 L36,76 L72,76 L72,47"/>
+    <circle cx="45" cy="60" r="4" fill="#E07B39"/><circle cx="58" cy="60" r="4" fill="#2BA59A"/>
+    <circle cx="45" cy="70" r="3" fill="#9B59B6"/><circle cx="58" cy="70" r="3" fill="#3A6FD8"/>
+  </g>
+  <text x="420" y="218" font-family="DejaVu Serif, Georgia, serif" font-weight="bold" font-size="64" fill="#F5EFE4">MY Family HQ</text>
+  <text x="424" y="280" font-family="DejaVu Sans, sans-serif" font-size="30" fill="#C9BFB2">Calendar · To-dos · Alarms</text>
+  <text x="424" y="322" font-family="DejaVu Sans, sans-serif" font-size="30" fill="#C9BFB2">Trips · Menu · Budget</text>
+  <g transform="translate(434,370)">
+    <circle cx="0" cy="0" r="10" fill="#E07B39"/><circle cx="34" cy="0" r="10" fill="#2BA59A"/>
+    <circle cx="68" cy="0" r="10" fill="#9B59B6"/><circle cx="102" cy="0" r="10" fill="#3A6FD8"/>
+  </g>
+</svg>

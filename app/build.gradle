@@ -1,14 +1,38 @@
 plugins { id 'com.android.application' }
+
+// Play upload key. GitHub Actions decrypts it into this file when the
+// UPLOAD_KEYSTORE and UPLOAD_KEY_PASSWORD secrets are set (see PLAY.md).
+def uploadKeystore = System.getenv('UPLOAD_KEYSTORE_FILE')
+def runNumber = (System.getenv('GITHUB_RUN_NUMBER') ?: '4').toInteger()
+
 android {
     namespace 'ky.martinyoun.familyhq'
-    compileSdk 34
+    compileSdk 36
     defaultConfig {
+        // Permanent Google Play package name. Never change it after the first upload.
         applicationId 'ky.martinyoun.familyhq'
         minSdk 26
-        targetSdk 34
-        versionCode 3
-        versionName '3.0'
+        targetSdk 36
+        // Every GitHub Actions build gets a higher number, as Google Play requires.
+        versionCode runNumber
+        versionName "1.0.${runNumber}"
     }
-    buildTypes { release { minifyEnabled false } }
+    signingConfigs {
+        if (uploadKeystore) {
+            upload {
+                storeFile file(uploadKeystore)
+                storeType 'pkcs12'
+                storePassword System.getenv('UPLOAD_KEY_PASSWORD')
+                keyAlias 'upload'
+                keyPassword System.getenv('UPLOAD_KEY_PASSWORD')
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (uploadKeystore) signingConfig signingConfigs.upload
+        }
+    }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
 }

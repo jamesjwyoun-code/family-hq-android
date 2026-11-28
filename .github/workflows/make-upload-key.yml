@@ -1,0 +1,36 @@
+name: Make Google Play upload key (run once)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  make-key:
+    runs-on: ubuntu-latest
+    env:
+      UPLOAD_KEY_PASSWORD: ${{ secrets.UPLOAD_KEY_PASSWORD }}
+      EXISTING: ${{ secrets.UPLOAD_KEYSTORE }}
+    steps:
+      - name: Check the password secret
+        run: |
+          if [ -z "$UPLOAD_KEY_PASSWORD" ]; then echo "::error::Add the UPLOAD_KEY_PASSWORD secret first (Settings > Secrets and variables > Actions)."; exit 1; fi
+          if [ ${#UPLOAD_KEY_PASSWORD} -lt 12 ]; then echo "::error::Use a password of at least 12 characters."; exit 1; fi
+          if [ -n "$EXISTING" ]; then echo "::error::UPLOAD_KEYSTORE already exists. Delete that secret first if you really want a new key."; exit 1; fi
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Make the key
+        run: |
+          keytool -genkeypair -storetype PKCS12 -keystore upload.p12 -alias upload \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -storepass:env UPLOAD_KEY_PASSWORD -keypass:env UPLOAD_KEY_PASSWORD \
+            -dname "CN=James Youn, O=MY Family HQ, L=George Town, C=KY"
+          keytool -list -v -keystore upload.p12 -storepass:env UPLOAD_KEY_PASSWORD | grep -E "SHA1:|SHA256:"
+          # Encrypt with the same password, then base64 so it can be pasted as a secret.
+          openssl enc -aes-256-cbc -pbkdf2 -salt -in upload.p12 -pass env:UPLOAD_KEY_PASSWORD | base64 -w0 > UPLOAD_KEYSTORE.txt
+          rm upload.p12
+      - uses: actions/upload-artifact@v4
+        with:
+          name: UPLOAD_KEYSTORE
+          path: UPLOAD_KEYSTORE.txt
+          retention-days: 1
