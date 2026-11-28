@@ -1,7 +1,7 @@
 # MY (MartinYoun) Family HQ — Android app
 
 A small Android app (icon: "MyFamilyHQ") that opens the family planner
-https://claude.ai/artifact/6QBnAABZbx2KTNoWMT7ANV in a Chrome tab.
+https://claude.ai/artifact/2XSuD9XkUpP1VTiaZNcqR2 in a Chrome tab.
 
 Because it uses Chrome's claude.ai sign-in, it always shows the **live** app:
 changes save, and Email updates (Gmail + Claude) work. Nothing needs rebuilding

@@ -14,7 +14,7 @@ import android.widget.Toast;
  * live version, saves changes, and Email updates (Gmail + Claude) keep working.
  */
 public class MainActivity extends Activity {
-    static final String APP_URL = "https://claude.ai/artifact/6QBnAABZbx2KTNoWMT7ANV";
+    static final String APP_URL = "https://claude.ai/artifact/2XSuD9XkUpP1VTiaZNcqR2";
     static final String[] BROWSERS = {"com.android.chrome", "com.chrome.beta", "com.microsoft.emmx", "com.sec.android.app.sbrowser", "org.mozilla.firefox"};
 
     @Override
