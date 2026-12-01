@@ -1,1 +1,79 @@
-<!DOCTYPE html><meta charset="utf-8"><title>MY Family HQ</title><meta http-equiv="refresh" content="0; url=privacy.html"><a href="privacy.html">Privacy policy</a>
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MY Family HQ — our family planner</title>
+<meta name="description" content="MY Family HQ: one place for the family calendar, to-dos, alarms, trips, weekly menu and budget.">
+<meta property="og:title" content="MY Family HQ"><meta property="og:description" content="Calendar · To-dos · Alarms · Trips · Menu · Budget">
+<meta property="og:image" content="https://jamesjwyoun-code.github.io/family-hq-android/og.png">
+<link rel="icon" href="icon.png">
+<style>
+:root{--bg:#f6f1e9;--card:#fffdf8;--ink:#2a241f;--mute:#857a6f;--line:#e7ddcf;--dark:#1c1b19;--cream:#f5efe4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;margin:0;letter-spacing:-.01em}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+header.hero{background:var(--dark);color:var(--cream)}
+.hero .wrap{display:flex;align-items:center;gap:48px;padding:72px 24px 80px;flex-wrap:wrap}
+.hero img{width:168px;height:168px;border-radius:38px;box-shadow:0 12px 40px #0006}
+.hero h1{font-size:clamp(40px,7vw,64px);line-height:1.05}
+.hero p{color:#c9bfb2;font-size:20px;max-width:520px;margin:14px 0 26px}
+.dots{display:flex;gap:10px;margin-bottom:28px}.dots i{width:14px;height:14px;border-radius:50%;display:block}
+.btn{display:inline-block;background:var(--cream);color:var(--dark);text-decoration:none;font-weight:600;padding:12px 20px;border-radius:12px;margin:0 10px 10px 0}
+.btn.ghost{background:transparent;color:var(--cream);border:1px solid #5a534b}
+section{padding:72px 0}
+section h2{font-size:34px;margin-bottom:28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.card b{display:block;font-family:Georgia,serif;font-size:19px;margin:10px 0 6px}
+.card span{font-size:26px}
+.card p{margin:0;color:var(--mute);font-size:15px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:14px;max-width:680px}
+.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px 16px 62px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:18px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--dark);color:var(--cream);display:grid;place-items:center;font-weight:700;font-size:15px}
+.note{color:var(--mute);font-size:15px;margin-top:18px}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--mute);font-size:14px}
+footer a{margin-right:18px}
+</style></head>
+<body>
+<header class="hero"><div class="wrap">
+  <img src="icon.png" alt="MY Family HQ icon">
+  <div>
+    <h1>MY Family HQ</h1>
+    <p>One home for our family's calendar, to-dos, alarms, trips, weekly menu and budget, on every phone in the house.</p>
+    <div class="dots"><i style="background:#E07B39"></i><i style="background:#2BA59A"></i><i style="background:#9B59B6"></i><i style="background:#3A6FD8"></i></div>
+    <a class="btn" href="#install">Get the app</a>
+    <a class="btn ghost" href="privacy.html">Privacy policy</a>
+  </div>
+</div></header>
+
+<main>
+<section><div class="wrap">
+  <h2>Everything in one place</h2>
+  <div class="grid">
+    <div class="card"><span>📅</span><b>Family calendar</b><p>Year, month, week and day views with school terms, activities, work travel and vacations layered together.</p></div>
+    <div class="card"><span>🔔</span><b>Alarms</b><p>A sound and a buzz before each event, so pick-ups and practices aren't missed.</p></div>
+    <div class="card"><span>✅</span><b>Daily to-dos</b><p>A list for each of us, linked to the calendar, menu and trips.</p></div>
+    <div class="card"><span>🛒</span><b>Menu &amp; shopping</b><p>Plan the week's meals and get shopping lists sorted by store.</p></div>
+    <div class="card"><span>✈️</span><b>Trips</b><p>Flights, stays and day plans for family vacations, with their budgets.</p></div>
+    <div class="card"><span>💰</span><b>Budget</b><p>Family budget and bills, plus education links and sports goals for the kids.</p></div>
+  </div>
+</div></section>
+
+<section id="install" style="padding-top:0"><div class="wrap">
+  <h2>Install on Android</h2>
+  <ol class="steps">
+    <li>Ask James to add your Google account to the family tester list.</li>
+    <li>Open the invite link he sends, tap <b>Accept</b>, then <b>Download it on Google Play</b>.</li>
+    <li>If you have the older MyFamilyHQ app, uninstall it first.</li>
+    <li>Open MY Family HQ, sign in to claude.ai if asked, and tap 🔔 to turn on alarms.</li>
+  </ol>
+  <p class="note">MY Family HQ is a private app for our family. It needs an invited claude.ai account, so there's nothing to see here without one.</p>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <a href="privacy.html">Privacy policy</a><a href="mailto:james.jw.youn@gmail.com">Contact</a>
+  <div style="margin-top:10px">© 2026 James Youn · Grand Cayman</div>
+</div></footer>
+</body></html>
