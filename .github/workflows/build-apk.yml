@@ -2,7 +2,7 @@ name: Build MyFamilyHQ APK
 on:
   push:
     branches: [main]
-    paths-ignore: ['docs/**', 'play/**', '*.md']
+    paths-ignore: ['docs/**', 'play/**', '*.md', 'windows/**', '.github/workflows/build-windows.yml']
   workflow_dispatch:
 permissions:
   contents: write
