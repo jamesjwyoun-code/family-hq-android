@@ -1,0 +1,36 @@
+name: Build MyFamilyHQ for Windows
+on:
+  push:
+    paths: ['windows/**', '.github/workflows/build-windows.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install build tools
+        run: python -m pip install pyinstaller pillow
+      - name: Make the app icon
+        run: python -c "from PIL import Image; Image.open('play/icon-512.png').convert('RGBA').save('windows/icon.ico', sizes=[(16,16),(24,24),(32,32),(48,48),(64,64),(128,128),(256,256)])"
+      - name: Build MyFamilyHQ.exe
+        run: pyinstaller --onefile --windowed --name MyFamilyHQ --icon windows/icon.ico windows/myfamilyhq.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MyFamilyHQ-windows
+          path: dist/MyFamilyHQ.exe
+      - name: Publish release (fixed download link, not marked latest)
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete windows --cleanup-tag -y || true
+          gh release create windows dist/MyFamilyHQ.exe \
+            --target "$GITHUB_SHA" \
+            --title "MyFamilyHQ for Windows (build ${{ github.run_number }})" \
+            --notes "Download MyFamilyHQ.exe and double-click it. Opens the live MY (MartinYoun) Family HQ planner in its own window using Chrome or Edge. Windows 10/11." \
+            --latest=false
