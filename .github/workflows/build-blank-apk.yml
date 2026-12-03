@@ -1,0 +1,41 @@
+name: Build blank Family HQ APK
+on:
+  push:
+    paths: ['.github/workflows/build-blank-apk.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+env:
+  BLANK_URL: https://claude.ai/artifact/PaRfbm46gMsNGGi9VUnocu
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.13'
+      - name: Point the app at the blank Family HQ (separate app id, so both can be installed)
+        run: |
+          sed -i "s#applicationId 'ky.martinyoun.familyhq'#applicationId 'ky.martinyoun.familyhq.blank'#" app/build.gradle
+          sed -i 's#<string name="app_name">MyFamilyHQ</string>#<string name="app_name">Family HQ</string>#' app/src/main/res/values/strings.xml
+          sed -i "s#static final String APP_URL = \".*\";#static final String APP_URL = \"$BLANK_URL\";#" app/src/main/java/ky/martinyoun/familyhq/MainActivity.java
+          grep -q "familyhq.blank" app/build.gradle
+          grep -q "$BLANK_URL" app/src/main/java/ky/martinyoun/familyhq/MainActivity.java
+      - name: Build APK
+        run: gradle assembleDebug --no-daemon
+      - name: Publish (fixed link, never marked latest)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk FamilyHQ-blank.apk
+          gh release delete android-blank --cleanup-tag -y || true
+          gh release create android-blank FamilyHQ-blank.apk \
+            --target "$GITHUB_SHA" \
+            --title "Family HQ (blank) for Android (build ${{ github.run_number }})" \
+            --notes "Install FamilyHQ-blank.apk on Android 8+. Opens the blank Family HQ ($BLANK_URL) in Chrome. Installs alongside MyFamilyHQ." \
+            --latest=false
